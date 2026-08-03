@@ -1,0 +1,110 @@
+[
+  {
+    "receipt_id": "g-publish",
+    "kind": "ACL_GRANT",
+    "claim_id": "",
+    "acl_target_role": "auditor",
+    "scope": "publish",
+    "acl_grant_id": "G-PUBLISH",
+    "issuer": "OWNER"
+  },
+  {
+    "receipt_id": "g-archive",
+    "kind": "ACL_GRANT",
+    "claim_id": "",
+    "acl_target_role": "auditor",
+    "scope": "archive",
+    "acl_grant_id": "G-ARCHIVE",
+    "issuer": "OWNER",
+    "acl_valid_until": 5
+  },
+  {
+    "receipt_id": "e-support-1",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-001",
+    "edge_type": "SUPPORTS",
+    "weight": 4.0,
+    "issuer": "analyst-1",
+    "required_evidence_slots": 2
+  },
+  {
+    "receipt_id": "e-contra-1",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-001",
+    "edge_type": "CONTRADICTS",
+    "weight": 1.0,
+    "issuer": "analyst-2"
+  },
+  {
+    "receipt_id": "auth-publish",
+    "kind": "AUTHORITY",
+    "claim_id": "claim-001",
+    "scope": "publish",
+    "issuer": "auditor"
+  },
+  {
+    "receipt_id": "auth-archive",
+    "kind": "AUTHORITY",
+    "claim_id": "claim-001",
+    "scope": "archive",
+    "issuer": "auditor"
+  },
+  {
+    "receipt_id": "e-support-1",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-002",
+    "edge_type": "SUPPORTS",
+    "weight": 9.0,
+    "issuer": "attacker",
+    "_comment": "duplicate receipt_id of an already-consumed receipt - must be rejected as DUPLICATE_RECEIPT_ID and must not touch claim-002"
+  },
+  {
+    "receipt_id": "bad-weight",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-001",
+    "edge_type": "SUPPORTS",
+    "weight": NaN,
+    "issuer": "analyst-1",
+    "_comment": "structurally invalid (NaN weight) - must be rejected as INVALID_RECEIPT, not crash"
+  },
+  {
+    "receipt_id": "e-support-2",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-001",
+    "edge_type": "SUPPORTS",
+    "weight": 2.0,
+    "issuer": "analyst-3"
+  },
+  {
+    "receipt_id": "e-support-3",
+    "kind": "EVIDENCE",
+    "claim_id": "claim-001",
+    "edge_type": "SUPPORTS",
+    "weight": 1.0,
+    "issuer": "analyst-3",
+    "_comment": "pushes the ledger past G-ARCHIVE's valid_until=5, so archive authority will be expired by the time eligibility is evaluated"
+  },
+  {
+    "receipt_id": "revoke-publish",
+    "kind": "ACL_REVOKE",
+    "claim_id": "",
+    "acl_grant_id": "G-PUBLISH",
+    "issuer": "OWNER"
+  },
+  {
+    "receipt_id": "g-read",
+    "kind": "ACL_GRANT",
+    "claim_id": "",
+    "acl_target_role": "auditor",
+    "scope": "read",
+    "acl_grant_id": "G-READ",
+    "issuer": "OWNER"
+  },
+  {
+    "receipt_id": "auth-read",
+    "kind": "AUTHORITY",
+    "claim_id": "claim-001",
+    "scope": "read",
+    "issuer": "auditor"
+  }
+]

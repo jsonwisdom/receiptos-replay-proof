@@ -1,0 +1,42 @@
+SCENARIO: loaded 13 receipts from scenario_receipt.json
+
+TRANSITIONS:
+  seq= 0 accepted=True  reason=ACL_GRANT:GRANTED                        receipt_id=g-publish this_hash=3ff7012e56149e4ac7fdcafbe52a2bd18fc6e28f3283fbf2898f343621662e43
+  seq= 1 accepted=True  reason=ACL_GRANT:GRANTED                        receipt_id=g-archive this_hash=71bcdf5535645ca0941aae90dcf11a23dac3d143cc3a7ad54c568c8b031d9976
+  seq= 2 accepted=True  reason=EVIDENCE_APPLIED                         receipt_id=e-support-1 this_hash=73be52ab1f815c867fc61b9516ec8f0179d26937338a230f1b3aa8fcd8c7d7fc
+  seq= 3 accepted=True  reason=EVIDENCE_APPLIED                         receipt_id=e-contra-1 this_hash=f5c73e3e1dca058e02b4e9e9fd8374ceee60e76b43e526caeef809a3164e8225
+  seq= 4 accepted=True  reason=AUTHORITY_GRANTED:scope=publish:grant=G-PUBLISH receipt_id=auth-publish this_hash=9da0015299147162cc7e51995ce47ebe85619bfc37e4e45d9e77fe7272eccd95
+  seq= 5 accepted=True  reason=AUTHORITY_GRANTED:scope=archive:grant=G-ARCHIVE receipt_id=auth-archive this_hash=cf2b19f29c90e6ca446339deffee8c66befb7ac05af303d9ea113c250638544c
+  seq= 6 accepted=False reason=DUPLICATE_RECEIPT_ID                     receipt_id=e-support-1 this_hash=14f99fc2177d9f71d8722cf5c0f64efbdc9707cfb8575972938d03f62cb435d5
+  seq= 7 accepted=False reason=INVALID_RECEIPT                          receipt_id=bad-weight this_hash=4510a0f7cda6c622e0909a363acb55e57791552f4aad7a6da21d4fc3d0202e2e
+  seq= 8 accepted=True  reason=EVIDENCE_APPLIED                         receipt_id=e-support-2 this_hash=466e85440976e542d244f12f77a35b800c740855c76ae509ce49f41ab2bdb82e
+  seq= 9 accepted=True  reason=EVIDENCE_APPLIED                         receipt_id=e-support-3 this_hash=b6defcee6099d5fef26640c63e5bdafb4f8469d2053b49313ea7b109716e3b91
+  seq=10 accepted=True  reason=ACL_REVOKE:REVOKED                       receipt_id=revoke-publish this_hash=577cf3f9b6418e762dee08fdd56ed72ddd4e39cb5e94e207f59c7585161dae8d
+  seq=11 accepted=True  reason=ACL_GRANT:GRANTED                        receipt_id=g-read this_hash=f0f981e8a4a4383886dbd66badd1fc28a759f80a7264277fa0e33476d12b8be3
+  seq=12 accepted=True  reason=AUTHORITY_GRANTED:scope=read:grant=G-READ receipt_id=auth-read this_hash=d4ea20fa0d46818c1c4e6d3335b1df42133893fbbebf774b512145b14338acc0
+
+CLAIM STATE (claim-001):
+  {'claim_id': 'claim-001', 'S_c': 7.0, 'K_c': 1.0, 'U_c': 0.0, 'A_c': True, 'authorized_scopes': ['archive', 'publish', 'read'], 'authorization_backing': {'publish': {'grant_id': 'G-PUBLISH', 'role': 'auditor'}, 'archive': {'grant_id': 'G-ARCHIVE', 'role': 'auditor'}, 'read': {'grant_id': 'G-READ', 'role': 'auditor'}}}
+
+ACTION ELIGIBILITY:
+  {'action_id': 'publish-claim-001', 'valid_evidence': True, 'authority_receipt': True, 'scope_match': True, 'grant_active': False, 'eligible': False, 'J': None}
+  {'action_id': 'archive-claim-001', 'valid_evidence': True, 'authority_receipt': True, 'scope_match': True, 'grant_active': False, 'eligible': False, 'J': None}
+  {'action_id': 'read-claim-001', 'valid_evidence': True, 'authority_receipt': True, 'scope_match': True, 'grant_active': True, 'eligible': True, 'J': 15.0}
+
+OPERATIONAL_STATE_REPEAT_EVENTS:
+  {'seq': 6, 'repeats_seq': 5, 'operational_state_hash': '07f64f3567c339338a8bf0b7603ab246b2eeb01fa21cdf0d44c1971ac9d7dd5e'}
+  {'seq': 7, 'repeats_seq': 5, 'operational_state_hash': '07f64f3567c339338a8bf0b7603ab246b2eeb01fa21cdf0d44c1971ac9d7dd5e'}
+
+DIGESTS:
+  evidence_state_digest    = 11fd26a3def6f51d590cbe7ea957a124e8f1806888a020f91372813369e7885e
+  operational_state_digest = 514e43cd86e9ed78a6246af4d487c86008f07136b543d38765e831fa621719a1
+  audit_state_digest       = 8898c7923d4d1c969bc25254f49011ae840db9f0fc5b1ef9ea2ec2cf1d0e4d1d
+  chain_terminal_hash      = d4ea20fa0d46818c1c4e6d3335b1df42133893fbbebf774b512145b14338acc0
+
+REPLAY_CONSISTENCY_CHECK:
+  evidence_state_digest: MATCH
+  operational_state_digest: MATCH
+  audit_state_digest: MATCH
+  chain_terminal_hash: MATCH
+
+RESULT: PASS - replay reproduced identical digests and chain terminal hash
