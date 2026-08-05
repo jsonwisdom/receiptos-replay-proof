@@ -58,4 +58,8 @@ Send your scenario - what was granted, what happened, how it was
 revoked/expired, what should happen next - and I'll turn it into a report
 within 2-3 business days.
 
-— Jay, `[contact placeholder]`
+DM **@JayWisdom12** on X with the words **REVOCATION PROOF** to start.
+
+$300 flat. Payment instructions are provided after the scenario and delivery scope are confirmed.
+
+— Jay

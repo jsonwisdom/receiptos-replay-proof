@@ -68,5 +68,6 @@ If your enterprise security review is asking for proof your kill-switch
 works: I'll run your actual scenario through this, twice, and hand you a
 plain-English report + the raw evidence. $300, 2-3 business days.
 
+DM @JayWisdom12 on X with the words REVOCATION PROOF to start. $300 flat. Payment instructions are provided after the scenario and delivery scope are confirmed.
+
 — Jay
-`[contact placeholder]`

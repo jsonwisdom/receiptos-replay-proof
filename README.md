@@ -147,4 +147,6 @@ that your revocation/expiration control does what you say it does.
 
 ## Contact
 
-`[contact placeholder - Jay to fill in: email / X handle / preferred channel]`
+DM **@JayWisdom12** on X with the words **REVOCATION PROOF** to start.
+
+$300 flat. Payment instructions are provided after the scenario and delivery scope are confirmed.

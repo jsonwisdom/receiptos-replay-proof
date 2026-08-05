@@ -32,5 +32,6 @@ If you're building agents and your enterprise customers are starting to ask
 tests. Happy to run your scenario for $300, 2-3 business day turnaround,
 real plain-English report + the raw replay output.
 
+DM @JayWisdom12 on X with the words REVOCATION PROOF to start. $300 flat. Payment instructions are provided after the scenario and delivery scope are confirmed.
+
 — Jay
-`[contact placeholder]`
